@@ -1,9 +1,9 @@
-// index.tsx – Brijesh profile with responsive side‑by‑side stat cards (wide screens)
-// Keeps React-safe URLs and adds simple runtime tests.
+// index.tsx – Brijesh profile with responsive side‑by‑side stat cards
+// React-safe URLs, minimal inline styles, and simple runtime URL tests to avoid React error #130.
 
 import React, { useEffect } from "react";
 
-const USERNAME = "brijehssingh";
+const USERNAME = "brijehssingh"; // https://github.com/brijehssingh
 
 const LINKS = {
   linkedin: "https://www.linkedin.com/in/bsingh0785/",
@@ -42,7 +42,7 @@ function isLikelyUrl(url: string): boolean {
   }
 }
 
-export default function BrijeshProfileResponsive(): JSX.Element {
+export default function BrijeshProfile(): JSX.Element {
   useEffect(() => {
     const urls = Object.values({ ...LINKS, ...ICONS, ...STATS });
     urls.forEach((value) => {
@@ -55,7 +55,7 @@ export default function BrijeshProfileResponsive(): JSX.Element {
 
   return (
     <main style={{ fontFamily: "system-ui, Segoe UI, Roboto, sans-serif" }}>
-      {/* minimal CSS for responsive grid */}
+      {/* minimal CSS for responsive stats grid */}
       <style>{`
         .statsGrid { display: grid; gap: 16px; }
         @media (min-width: 900px) {
